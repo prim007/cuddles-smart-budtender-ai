@@ -263,7 +263,7 @@ RULES: Never fabricate high confidence from a bad photo. Educational only — la
       return null;
     });
 
-    const model = "google/gemini-2.5-pro";
+    const model = "google/gemini-3.8-flash";
     console.log("Calling strain identification model:", model);
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",

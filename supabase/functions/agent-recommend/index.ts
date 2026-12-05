@@ -14,7 +14,7 @@ const corsHeaders = {
 const MAX_STEPS = 10;
 const BUDGET_MS = 60_000;
 // Tiered routing: fast model for tool-calling loop, pro model for planning + final synthesis
-const MODEL_FAST = "anthropic/claude-haiku-4-5";
+const MODEL_FAST = "anthropic/claude-haiku-5-5";
 const MODEL_PRO = "anthropic/claude-sonnet-5";
 // Heuristic: route to PRO when query suggests deeper reasoning
 function pickModel(userMessage: string, phase: "plan" | "tool" | "final"): string {

@@ -249,7 +249,7 @@ const ORCHESTRATOR_PATTERNS = [
 
 // Anthropic Claude tiers (via the Lovable AI Gateway /v1/messages endpoint).
 // lite → quick greetings, main → everyday brain, pro → deep reasoning.
-const CLAUDE_LITE = 'anthropic/claude-haiku-4-5';
+const CLAUDE_LITE = 'anthropic/claude-haiku-5-5';
 const CLAUDE_MAIN = 'anthropic/claude-sonnet-5';
 const CLAUDE_PRO = 'anthropic/claude-opus-5-5';
 

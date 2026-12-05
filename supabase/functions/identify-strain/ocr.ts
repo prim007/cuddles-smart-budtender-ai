@@ -22,7 +22,7 @@ export interface LabelOcr {
   confidence: number;
 }
 
-const OCR_MODELS = ["google/gemini-3.6-flash", "google/gemini-2.5-flash", "google/gemini-2.5-flash-lite"];
+const OCR_MODELS = ["google/gemini-3.8-flash", "google/gemini-3.1-flash-lite"];
 
 const OCR_SYSTEM_PROMPT = `You are an OCR engine for cannabis packaging and lab certificates of analysis (COA).
 Your ONLY job is to transcribe printed text and extract structured label fields. You do NOT guess, infer, or use cannabis knowledge.

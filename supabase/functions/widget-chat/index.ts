@@ -342,7 +342,7 @@ serve(async (req) => {
     }
 
     const claudeReq = buildClaudeRequest(LOVABLE_API_KEY, {
-      model: 'anthropic/claude-haiku-4-5',
+      model: 'anthropic/claude-haiku-5-5',
       system: systemPrompt,
       messages: serverOwnedTurns(messages as { role: string; content: string }[]),
       maxTokens: 2048,

@@ -130,7 +130,7 @@ export function ruleRoute(message: string): SpecialistRole | null {
 }
 
 
-const TRIAGE_MODEL = "anthropic/claude-haiku-4-5";
+const TRIAGE_MODEL = "anthropic/claude-haiku-5-5";
 
 /**
  * Classify the turn. Tries cheap regex rules first, then a tiny triage call.

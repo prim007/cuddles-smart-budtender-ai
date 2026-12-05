@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
     prompt = `My plant: ${JSON.stringify(plant)}. Recent readings: ${JSON.stringify(env ?? [])}.\nGive me a personal weekly feeding and climate schedule for this stage (temperature, humidity/VPD, light hours, pH, feeding strength), and flag any reading that looks off.`;
   }
 
-  const r = buildClaudeRequest(apiKey, { model: "anthropic/claude-haiku-4-5", system: SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: 900 });
+  const r = buildClaudeRequest(apiKey, { model: "anthropic/claude-haiku-5-5", system: SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: 900 });
   const res = await fetch(r.url, { method: "POST", headers: r.headers, body: JSON.stringify(r.body) });
   if (!res.ok) {
     if (res.status === 402) return json({ error: "Our groovy engineers are cooking up something — please try again soon." }, 503);
