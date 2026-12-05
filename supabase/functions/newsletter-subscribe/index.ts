@@ -64,14 +64,14 @@ Deno.serve(async (req) => {
   const { data: existing } = await admin
     .from('newsletter_subscribers').select('status').eq('email', email).maybeSingle()
   // Never rewrite an existing signup: the caller has not proven they own the
-  // address, so an existing record (any status) is left untouched.
-  if (existing) return json({ success: true, pending: true }, 200)
+  // address, so an existing record (any status) is left untouched. A pending
+  // signup only gets its confirmation email resent to that same address.
+  if (existing && existing.status !== 'pending') return json({ success: true, pending: true }, 200)
 
-  const { error: subscriberError } = await admin
-    .from('newsletter_subscribers')
-    .insert({ email, status: 'pending' })
-  if (subscriberError?.code === '23505') return json({ success: true, pending: true }, 200)
-  if (subscriberError) {
+  const { error: subscriberError } = existing
+    ? { error: null }
+    : await admin.from('newsletter_subscribers').insert({ email, status: 'pending' })
+  if (subscriberError && subscriberError.code !== '23505') {
     console.error('newsletter-subscribe: subscriber save failed', subscriberError.code)
     return json({ error: 'We could not save your subscription. Please try again.' }, 500)
   }
