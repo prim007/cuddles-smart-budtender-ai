@@ -1907,6 +1907,16 @@ export type Database = {
       }
       increment_review_helpful: { Args: { p_review_id: string }; Returns: Json }
       is_public_tenant: { Args: { _tenant_id: string }; Returns: boolean }
+      log_admin_audit_event: {
+        Args: {
+          _action: string
+          _metadata?: Json
+          _target_id?: string
+          _target_type?: string
+          _user_agent?: string
+        }
+        Returns: string
+      }
       log_audit_event: {
         Args: {
           _action: string

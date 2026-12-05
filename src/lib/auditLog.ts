@@ -14,12 +14,11 @@ export async function logAuditEvent(params: {
   metadata?: Record<string, unknown>;
 }) {
   try {
-    const { error } = await supabase.rpc("log_audit_event", {
+    const { error } = await supabase.rpc("log_admin_audit_event", {
       _action: params.action,
       _target_type: params.targetType ?? null,
       _target_id: params.targetId ?? null,
       _metadata: (params.metadata ?? {}) as never,
-      _ip_address: null,
       _user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
     });
     if (error) console.warn("[audit] log failed", error.message);
