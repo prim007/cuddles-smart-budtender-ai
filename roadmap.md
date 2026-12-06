@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Chat report privacy
-- [ ] Restrict monthly report generation and viewing to verified admins; remove public links and sharing.
-- [ ] Deploy and verify access denials, admin access, and privacy-rule tests.
+- [x] Restrict monthly report generation and viewing to verified admins; remove public links and sharing.
+- [x] Deploy and verify anonymous/member denials, temporary admin report/month selection, non-cacheable responses, and six privacy-rule tests; temporary admin role removed.
 
 ## Visitor and signup improvements (19 November 2026)
 - [x] Repair chat anchor navigation when the homepage chat loads later.
