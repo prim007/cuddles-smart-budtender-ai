@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowUpRight, BarChart3, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import SEO from "@/components/SEO";
-import ShareButtons from "@/components/ShareButtons";
+import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -56,19 +56,19 @@ const MonthlyReport = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="What South Africans Ask About Plants & Cannabis — Monthly Report | Cuddles AI"
-        description="A free, anonymised monthly report of the plant-care, growing, cannabis and law questions South Africans asked Cuddles AI."
+        title="Admin Monthly Question Report | Cuddles AI"
+        description="Private administrator report of plant-care, growing, cannabis and law question trends."
         url="/reports/plant-questions"
       />
+      <Helmet><meta name="robots" content="noindex, nofollow" /></Helmet>
       <main className="container mx-auto max-w-4xl px-4 pt-28 pb-12 space-y-8">
         <header className="space-y-4">
           <p className="flex items-center gap-2 text-sm font-medium text-primary">
-            <BarChart3 className="w-4 h-4" /> Cuddles monthly report
+            <BarChart3 className="w-4 h-4" /> Admin · Cuddles monthly report
           </p>
           <h1 className="text-3xl md:text-5xl font-display font-bold">{title}</h1>
           <p className="text-muted-foreground max-w-2xl">
-            Every month we count the topics people ask Cuddles about — plants, growing, cannabis and the law — so
-            growers, shops and journalists can see what South Africans actually want to know.
+            Private monthly trends in plant, growing, cannabis and law questions. Administrator access only.
           </p>
           {report && (
             <div className="flex flex-wrap gap-2">
@@ -157,17 +157,11 @@ const MonthlyReport = () => {
               })}
             </div>
 
-            <ShareButtons
-              path="/reports/plant-questions"
-              campaign="monthly_report"
-              text={`What South Africans asked Cuddles in ${monthName(report.month)}:`}
-            />
-
             <Card className="border-primary/30">
               <CardContent className="py-5 flex items-start gap-3 text-sm text-muted-foreground">
                 <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <p>
-                  How we keep this private: we only count topics, never what anyone wrote or who they are. A topic is
+                  Administrator-only: this report derives topic counts from private chats without displaying messages or identities. A topic is
                   shown only when at least {report.min_cohort} conversations mention it, and totals are rounded. Arrows
                   show the change in percentage points from the month before. One conversation can touch several
                   topics. General education only — not medical or legal advice.

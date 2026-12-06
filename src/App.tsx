@@ -234,7 +234,7 @@ const App = () => (
                 <Route path="/copyright" element={<Suspense fallback={<PageLoader />}><Copyright /></Suspense>} />
                 <Route path="/licensing" element={<Suspense fallback={<PageLoader />}><Licensing /></Suspense>} />
                 <Route path="/partners" element={<Suspense fallback={<PageLoader />}><Partners /></Suspense>} />
-                <Route path="/reports/plant-questions" element={<Suspense fallback={<PageLoader />}><MonthlyReport /></Suspense>} />
+                <Route path="/reports/plant-questions" element={<ProtectedRoute requireAdmin><Suspense fallback={<PageLoader />}><MonthlyReport /></Suspense></ProtectedRoute>} />
                 <Route path="/share-your-story" element={<Suspense fallback={<PageLoader />}><ShareYourStory /></Suspense>} />
                 <Route path="/docs" element={<Suspense fallback={<PageLoader />}><Docs /></Suspense>} />
                 <Route path="/install" element={<Suspense fallback={<PageLoader />}><Install /></Suspense>} />

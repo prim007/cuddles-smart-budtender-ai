@@ -1,5 +1,9 @@
 # Roadmap
 
+## Chat report privacy
+- [ ] Restrict monthly report generation and viewing to verified admins; remove public links and sharing.
+- [ ] Deploy and verify access denials, admin access, and privacy-rule tests.
+
 ## Visitor and signup improvements (19 November 2026)
 - [x] Repair chat anchor navigation when the homepage chat loads later.
 - [x] Add a clear optional account link on the popular education page, preserving existing chat and tracking; replace an unsupported signup user-count claim.
