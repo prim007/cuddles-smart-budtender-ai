@@ -120,6 +120,13 @@
       "when": 1796490813841,
       "tag": "0016_tighten_roles_audit_shares_article_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796820720413,
+      "tag": "0017_has_role_no_owner_bypass",
+      "breakpoints": true
     }
   ]
 }

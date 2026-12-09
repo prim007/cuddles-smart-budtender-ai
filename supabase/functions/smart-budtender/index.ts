@@ -702,7 +702,7 @@ serve(async (req) => {
     const rateLimitResult = checkRateLimit(clientIP, sessionId);
     if (!rateLimitResult.allowed) {
       const reason = rateLimitResult.reason;
-      console.warn('Rate limit exceeded:', { ip: clientIP, reason, timestamp: new Date().toISOString() });
+      console.warn('Rate limit exceeded:', { reason, timestamp: new Date().toISOString() });
       
       let errorMessage = 'Too many requests. Please try again later.';
       if (reason === 'too_many_sessions') errorMessage = 'Unusual activity detected. Please try again later.';
@@ -760,7 +760,7 @@ serve(async (req) => {
       const knownSurface = isKnownSurface(req);
       const dailyLimit = knownSurface ? ANON_DAILY_LIMIT : UNKNOWN_ORIGIN_DAILY_LIMIT;
       if (!checkAnonDailyLimit(`${clientIP}|${knownSurface ? 'web' : 'other'}`, dailyLimit)) {
-        console.warn('Anonymous daily AI limit reached', { ip: clientIP, knownSurface });
+        console.warn('Anonymous daily AI limit reached', { knownSurface });
         return new Response(
           JSON.stringify({
             error: 'You have reached today\'s free chat limit. Sign in to keep chatting with Cuddles.',
