@@ -14,6 +14,7 @@
 - Knowledge ingestion includes a generated, chunked snapshot of public blog and partner catalogue sources; regenerate with scripts/prepare-rag-refresh.ts so edge deployment shares the site's source material without treating dated catalogue stock or draft laws as current facts.
 
 - Image Studio generation is authenticated and server-only, with fail-closed database spend quotas and a service-only persistent gateway pause; keep generated results private in the current page and downloadable, not in a public gallery.
+- Free Image Studio responses are watermarked on the server before delivery; only server-verified Premium accounts receive original pixels, preventing direct API download bypasses.
 - Generated image downloads convert the image data into a Blob URL and attach the download link to the document so large results download reliably without data-URL navigation.
 
 - Public newsletter signup must go through the `newsletter-subscribe` edge function so Brevo credentials, suppression checks, and consent records remain server-side.

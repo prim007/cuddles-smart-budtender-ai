@@ -1,5 +1,9 @@
 # Roadmap
 
+## Selected image and promo findings (10 December 2026)
+- [x] Enforce server-side watermarks for free images, including streamed and JSON responses; real-PNG server tests and image/promo tests pass. Deploy verified separately; no paid generation used for testing.
+- [x] Recheck confirmed-account promo ownership across the three forms, issuer, validator, claim page and admin sync. Both supplied findings are absent from the saved scan, so their statuses cannot be updated; other findings untouched.
+
 ## Chat report privacy
 - [x] Restrict monthly report generation and viewing to verified admins; remove public links and sharing.
 - [x] Deploy and verify anonymous/member denials, temporary admin report/month selection, non-cacheable responses, and six privacy-rule tests; temporary admin role removed.

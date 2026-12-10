@@ -6,6 +6,8 @@ import { generateImage } from "./gateway-request.ts";
 import { isPremiumUser } from "../_shared/premium.ts";
 import { imageDailyLimit } from "../_shared/premium-limits.ts";
 import { IMAGE_MODEL, shouldPause, composeImagePrompt } from "./policy.ts";
+import { protectedImageData, completedImage } from "./watermark.ts";
+import { watermarkPng } from "./encode-watermark.ts";
 
 const schema = z.object({
   prompt: z.string().trim().min(3).max(2000),
@@ -55,6 +57,39 @@ Deno.serve(async (req) => {
       try { const parsed = JSON.parse(body); message = parsed.error?.message || parsed.message || message; code = parsed.error?.code || parsed.error?.type || ""; } catch { /* no private provider response logs */ }
       if (shouldPause(upstream.status, code)) await persistBlock(upstream.status, message);
       return json({ error: { message } }, upstream.status);
+    }
+    if (!premium) {
+      // Free accounts never receive original pixels, even via direct API calls.
+      const stamp = watermarkPng;
+      if (upstream.headers.get("Content-Type")?.includes("text/event-stream")) {
+        let finalImage: string | undefined;
+        let failed = false;
+        let pause: { status: number; message: string } | undefined;
+        const parser = createParser({ onEvent(event) {
+          try {
+            const payload = JSON.parse(event.data);
+            if (event.event === "error" || payload.type === "error") {
+              failed = true;
+              const status = Number(payload.error?.status || payload.status || 0);
+              const code = String(payload.error?.code || payload.error?.type || "");
+              if (shouldPause(status, code)) pause = { status: status || 403, message: payload.error?.message || "Image access is paused." };
+            }
+            finalImage = completedImage(event.event, payload) || finalImage;
+          } catch { /* ignore SSE sentinels */ }
+        } });
+        const reader = upstream.body!.pipeThrough(new TextDecoderStream()).getReader();
+        try {
+          while (true) { const chunk = await reader.read(); if (chunk.done) break; parser.feed(chunk.value); }
+        } finally { reader.releaseLock(); }
+        if (pause) await persistBlock(pause.status, pause.message);
+        if (failed || !finalImage) throw new Error("No completed image");
+        const b64_json = await stamp(finalImage);
+        return new Response(`event: image_generation.completed\ndata: ${JSON.stringify({ type: "image_generation.completed", b64_json })}\n\n`, {
+          headers: { ...corsHeaders, "Content-Type": "text/event-stream", "Cache-Control": "no-store" },
+        });
+      }
+      const result = await protectedImageData(await upstream.json(), stamp);
+      return new Response(JSON.stringify(result), { headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
     if (input.data.stream && upstream.body && upstream.headers.get("Content-Type")?.includes("text/event-stream")) {
       // Inspect only error metadata while forwarding every original byte unchanged.
