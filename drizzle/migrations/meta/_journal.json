@@ -127,6 +127,13 @@
       "when": 1796820720413,
       "tag": "0017_has_role_no_owner_bypass",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796902188929,
+      "tag": "0018_one_trial_per_account",
+      "breakpoints": true
     }
   ]
 }
