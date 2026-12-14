@@ -134,6 +134,13 @@
       "when": 1796902188929,
       "tag": "0018_one_trial_per_account",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797255024134,
+      "tag": "0019_tbreak_completion_requires_full_length",
+      "breakpoints": true
     }
   ]
 }

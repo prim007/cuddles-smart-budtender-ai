@@ -10,6 +10,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { groupOf, TOPIC_TO_MENU } from "../_shared/question-topics.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -157,6 +158,58 @@ serve(async (req) => {
 
 
     const since = new Date(Date.now() - days * 86_400_000).toISOString();
+
+    // Partners only ever see topics asked through their OWN website chat.
+    // Platform-wide private chats are never read for a non-admin caller.
+    if (!isAdmin && tenant) {
+      const { data: events, error: evErr } = await admin
+        .from("widget_topic_events")
+        .select("topics")
+        .eq("tenant_id", tenant.id)
+        .gte("created_at", since)
+        .limit(MAX_ROWS);
+      if (evErr) {
+        console.error("demand-insights: topic query failed");
+        return json({ error: "Could not load demand data" }, 500);
+      }
+      const counts = new Map<string, number>();
+      for (const e of events ?? []) {
+        for (const t of (e.topics ?? []) as string[]) counts.set(t, (counts.get(t) ?? 0) + 1);
+      }
+      const total = (events ?? []).length;
+      const bucket = (group: string) =>
+        Array.from(counts.entries())
+          .filter(([label, c]) => groupOf(label) === group && c >= MIN_COHORT)
+          .map(([label, count]) => ({ label, count, share: total ? Math.round((count / total) * 1000) / 10 : 0 }))
+          .sort((a, b) => b.count - a.count);
+      const needs = bucket("need");
+      const formats = bucket("format");
+      const { data: strains } = await admin
+        .from("tenant_strains")
+        .select("strain_name, primary_effect, category, notes, strain_type, in_stock")
+        .eq("tenant_id", tenant.id)
+        .limit(1000);
+      const inStock = (strains ?? []).filter((s) => s.in_stock !== false);
+      const hay = inStock.map((s) =>
+        [s.strain_name, s.primary_effect, s.category, s.strain_type, s.notes].filter(Boolean).join(" "),
+      );
+      const coverage = needs.map((n) => {
+        const re = TOPIC_TO_MENU[n.label];
+        const skus = re ? hay.filter((h) => re.test(h)).length : 0;
+        return { need: n.label, demand: n.count, skus, gap: skus === 0 };
+      });
+      return json({
+        window_days: days,
+        generated_at: new Date().toISOString(),
+        min_cohort: MIN_COHORT,
+        total_conversations: total,
+        suppressed_note: `Topics asked fewer than ${MIN_COHORT} times are withheld. Based only on questions asked through your own website chat.`,
+        tenant: { id: tenant.id, name: tenant.business_name, in_stock_skus: inStock.length },
+        is_admin: false,
+        needs, formats, terpenes: [], types: [], series: [], coverage,
+      }, 200);
+    }
+
     const { data: rows, error: rowsError } = await admin
       .from("chat_conversations")
       .select("user_message, user_metadata, created_at")

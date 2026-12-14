@@ -290,7 +290,8 @@ const ToleranceBreak = () => {
 
   const daysPassed = activeBreak ? differenceInDays(new Date(), new Date(activeBreak.start_date)) + 1 : 0;
   const progress = activeBreak ? Math.min((daysPassed / activeBreak.target_days) * 100, 100) : 0;
-  const isComplete = activeBreak && daysPassed >= activeBreak.target_days;
+  // The reward needs the full break length to have passed (checked on the server too).
+  const isComplete = activeBreak && differenceInDays(new Date(), new Date(activeBreak.start_date)) >= activeBreak.target_days;
 
   return (
     <div className="min-h-screen pb-20">
