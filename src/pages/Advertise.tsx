@@ -21,7 +21,7 @@ const schema = z.object({
   phone: z.string().trim().max(20).optional(),
   siteUrl: z.string().trim().max(200).optional(),
   story: z.string().trim().min(20, "Tell us a little more (at least 20 characters)").max(1500),
-  website: z.string().max(0).optional(), // honeypot
+  hpExtra: z.string().optional(), // hidden anti-spam box; never blocks validation, so a browser that auto-fills it cannot make the form refuse silently
 });
 type FormData = z.infer<typeof schema>;
 
@@ -34,7 +34,7 @@ const Advertise = () => {
 
   const onSubmit = async (d: FormData) => {
     setProblem(null);
-    if (d.website) return setSent(true);
+    if (d.hpExtra) return setSent(true);
     if (Date.now() - loadedAt < 3000) return setProblem("Please take a moment to fill in the form.");
     setSending(true);
     const message = [`[Sponsorship enquiry]`, d.siteUrl ? `Website: ${d.siteUrl}` : null, d.story].filter(Boolean).join("\n");
@@ -145,8 +145,8 @@ const Advertise = () => {
                 {errors.story && <p className="text-sm text-destructive mt-1">{errors.story.message}</p>}
               </div>
               <div className="absolute -left-[9999px] -top-[9999px]" aria-hidden="true">
-                <Label htmlFor="website">Website</Label>
-                <Input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
+                <Label htmlFor="hp-extra">Leave this empty</Label>
+                <Input id="hp-extra" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" {...register("hpExtra")} />
               </div>
               {problem && <p className="text-sm text-destructive">{problem}</p>}
               <Button type="submit" className="w-full" disabled={sending}>

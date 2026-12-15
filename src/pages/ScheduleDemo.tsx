@@ -28,7 +28,7 @@ const formSchema = z.object({
   message: z.string().max(1000).optional(),
   preferredDate: z.date().optional(),
   // Honeypot field - should always be empty (bots fill this)
-  website: z.string().max(0, "").optional(),
+  hpExtra: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -84,7 +84,7 @@ const ScheduleDemo = () => {
 
   const onSubmit = async (data: FormData) => {
     // Anti-bot check #1: Honeypot field should be empty
-    if (data.website && data.website.length > 0) {
+    if (data.hpExtra && data.hpExtra.length > 0) {
       // Silently reject bot submissions
       toast({
         title: "Demo Scheduled! ✨",
@@ -343,11 +343,14 @@ const ScheduleDemo = () => {
                   aria-hidden="true"
                   tabIndex={-1}
                 >
-                  <Label htmlFor="website">Website</Label>
+                  <Label htmlFor="hp-extra">Leave this empty</Label>
                   <Input
-                    id="website"
-                    {...register("website")}
+                    id="hp-extra"
+                    {...register("hpExtra")}
                     autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore
+                    data-form-type="other"
                     tabIndex={-1}
                   />
                 </div>

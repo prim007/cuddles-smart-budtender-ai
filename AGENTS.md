@@ -30,3 +30,5 @@
 - The website chat install code is built only by `src/lib/embedSnippet.ts` (used by shop setup and /docs), so the script address shops paste never drifts from where `widget.js` is actually served.
 - The main chat reads pasted web pages and searches Reddit reviews only through the `read_shop_page` / `search_reviews` tools in `smart-budtender/web-tools.ts` (Firecrawl, server-side), with their own fail-closed per-person and site-wide daily quotas and page text labelled as untrusted data, because each lookup costs money and pages can carry prompt injection.
 - Paid placements render only through `SponsorSlot` from bookings in `src/data/sponsors.ts` (dated, https-only, labelled "Sponsored", `rel="sponsored nofollow"`), and never inside chat answers, so advice stays independent and expired bookings disappear on their own.
+
+- Hidden anti-spam form fields use a name browsers never auto-fill and are excluded from validation rules, so auto-fill cannot make a form refuse to send without any message.
