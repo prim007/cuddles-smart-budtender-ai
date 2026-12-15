@@ -11,6 +11,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
 import ReactMarkdown from "react-markdown";
 import ShareButtons from "@/components/ShareButtons";
+import SponsorSlot from "@/components/SponsorSlot";
 import remarkGfm from "remark-gfm";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -260,6 +261,7 @@ const BlogPost = () => {
       {/* Content */}
       <section className="pb-20">
         <div className="container mx-auto px-4">
+          <SponsorSlot placement="blog_post_top" className="max-w-3xl mx-auto mb-10" />
           <article className="max-w-3xl mx-auto prose prose-lg dark:prose-invert prose-headings:font-display prose-headings:font-bold prose-a:text-primary prose-img:rounded-xl">
 <ReactMarkdown
               remarkPlugins={[remarkGfm]}

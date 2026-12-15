@@ -1,5 +1,9 @@
 # Roadmap
 
+## Blog sponsorship (15 December 2026)
+- [x] Add one labelled sponsor space on blog articles with an "Advertise here" fallback, and an /advertise offer page whose enquiries go to demo requests.
+- [ ] First paid sponsor — waits on a business booking; add it to src/data/sponsors.ts with its dates.
+
 ## Selected image and promo findings (10 December 2026)
 - [x] Enforce server-side watermarks for free images, including streamed and JSON responses; real-PNG server tests and image/promo tests pass. Deploy verified separately; no paid generation used for testing.
 - [x] Recheck confirmed-account promo ownership across the three forms, issuer, validator, claim page and admin sync. Both supplied findings are absent from the saved scan, so their statuses cannot be updated; other findings untouched.

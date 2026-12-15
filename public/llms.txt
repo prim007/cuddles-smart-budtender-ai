@@ -36,5 +36,6 @@ Cuddles AI helps consumers care for any plant and find the right cannabis strain
 
 - [Investor deck](/investment-deck): Investor materials.
 - [Privacy policy](/privacy-policy): POPIA-compliant privacy policy.
+- [Advertise with Cuddles](/advertise): Sponsor space on the blog for plant, garden and nursery businesses; clearly labelled, never inside chat answers.
 - [Copyright & takedown policy](/copyright): How to report infringing or unlawful material, counter-notices and repeat-infringer terms.
 - [RAG whitepaper](/technology): Technical architecture overview.

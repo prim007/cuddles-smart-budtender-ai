@@ -142,6 +142,9 @@ const Footer = () => {
               <Link to="/share-your-story" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Get Your Shop's Story Written
               </Link>
+              <Link to="/advertise" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                Advertise
+              </Link>
               <Link to="/schedule-demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Schedule Demo
               </Link>

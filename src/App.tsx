@@ -105,6 +105,7 @@ const ManageStrains = lazyWithReload(() => import("./pages/ManageStrains"));
 const TenantInsights = lazyWithReload(() => import("./pages/TenantInsights"));
 const MonthlyReport = lazyWithReload(() => import("./pages/MonthlyReport"));
 const ShareYourStory = lazyWithReload(() => import("./pages/ShareYourStory"));
+const Advertise = lazyWithReload(() => import("./pages/Advertise"));
 const Docs = lazyWithReload(() => import("./pages/Docs"));
 const Shop = lazyWithReload(() => import("./pages/Shop"));
 const Checkout = lazyWithReload(() => import("./pages/Checkout"));
@@ -236,6 +237,7 @@ const App = () => (
                 <Route path="/partners" element={<Suspense fallback={<PageLoader />}><Partners /></Suspense>} />
                 <Route path="/reports/plant-questions" element={<ProtectedRoute requireAdmin><Suspense fallback={<PageLoader />}><MonthlyReport /></Suspense></ProtectedRoute>} />
                 <Route path="/share-your-story" element={<Suspense fallback={<PageLoader />}><ShareYourStory /></Suspense>} />
+                <Route path="/advertise" element={<Suspense fallback={<PageLoader />}><Advertise /></Suspense>} />
                 <Route path="/docs" element={<Suspense fallback={<PageLoader />}><Docs /></Suspense>} />
                 <Route path="/install" element={<Suspense fallback={<PageLoader />}><Install /></Suspense>} />
                 <Route path="/newsletter" element={<Suspense fallback={<PageLoader />}><Newsletter /></Suspense>} />
