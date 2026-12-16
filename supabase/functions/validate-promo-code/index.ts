@@ -38,12 +38,21 @@ serve(async (req) => {
       );
     }
     const authClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!);
-    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
-    const callerEmail = String(claimsData?.claims?.email ?? "").toLowerCase().trim();
-    if (claimsError || claimsData?.claims?.role !== "authenticated" || !callerEmail) {
+    // Ownership comes from the account's own confirmed email address, read
+    // from the auth server rather than from anything the caller sends.
+    const { data: userData, error: userError } = await authClient.auth.getUser(token);
+    const user = userData?.user;
+    const callerEmail = String(user?.email ?? "").toLowerCase().trim();
+    if (userError || !user?.id || !callerEmail) {
       return new Response(
         JSON.stringify({ valid: false, error: "Invalid or expired session" }),
         { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+    if (!user.email_confirmed_at) {
+      return new Response(
+        JSON.stringify({ valid: false, error: "Please confirm your email address before using a promo code" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -69,7 +78,6 @@ serve(async (req) => {
       .from("email_leads")
       .select("id, promo_code, used, used_at, email")
       .eq("promo_code", sanitizedCode)
-      .ilike("email", callerEmail.replace(/[\\%_]/g, "\\$&"))
       .maybeSingle();
 
     if (lookupError) {
@@ -77,8 +85,10 @@ serve(async (req) => {
       throw new Error("Database error during validation");
     }
 
-    // Code not found
-    if (!lead) {
+    // Code not found, or it belongs to a different address. The stored address
+    // must equal the caller's confirmed address exactly (no pattern matching),
+    // and both cases give the same reply so codes cannot be probed.
+    if (!lead || String(lead.email ?? "").toLowerCase().trim() !== callerEmail) {
       return new Response(
         JSON.stringify({ valid: false, error: "Promo code not found" }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -98,14 +108,24 @@ serve(async (req) => {
 
     // Action: "validate" just checks, "redeem" marks as used
     if (action === "redeem") {
-      const { error: updateError } = await supabase
+      const { data: redeemed, error: updateError } = await supabase
         .from("email_leads")
         .update({ used: true, used_at: new Date().toISOString() })
-        .eq("id", lead.id);
+        .eq("id", lead.id)
+        .eq("email", lead.email)
+        .eq("used", false)
+        .select("id");
 
       if (updateError) {
         console.error("Failed to redeem code:", updateError);
         throw new Error("Failed to redeem promo code");
+      }
+      // A second request that raced this one finds nothing left to redeem.
+      if (!redeemed?.length) {
+        return new Response(
+          JSON.stringify({ valid: false, error: "This promo code has already been used" }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
       }
 
       return new Response(

@@ -394,7 +394,10 @@ export async function runTool(name: string, rawArgs: string, ctx: ToolContext): 
     result = { error: "Tool failed." };
   }
 
-  // Trace every step so /agent-traces can grade the agent.
+  // Trace steps so /agent-traces can grade the agent. Only turns from a
+  // verified signed-in person are recorded: visitors who are not signed in
+  // must not be able to add rows to the staff-only review log.
+  if (!ctx.userId) return result;
   try {
     await ctx.admin.from("agent_traces").insert({
       session_id: ctx.sessionId ?? null,
