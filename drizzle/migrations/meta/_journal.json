@@ -141,6 +141,13 @@
       "when": 1797255024134,
       "tag": "0019_tbreak_completion_requires_full_length",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797408261343,
+      "tag": "0020_email_assets_no_listing",
+      "breakpoints": true
     }
   ]
 }
