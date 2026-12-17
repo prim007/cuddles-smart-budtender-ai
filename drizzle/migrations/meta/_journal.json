@@ -148,6 +148,13 @@
       "when": 1797408261343,
       "tag": "0020_email_assets_no_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797525556291,
+      "tag": "0021_lock_votes_and_newsletter_inserts",
+      "breakpoints": true
     }
   ]
 }
