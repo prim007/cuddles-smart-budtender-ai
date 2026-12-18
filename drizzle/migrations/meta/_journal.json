@@ -162,6 +162,13 @@
       "when": 1797575623885,
       "tag": "0022_companion_room_read_new_rows",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797608636649,
+      "tag": "0023_restrict_knowledge_document_reads",
+      "breakpoints": true
     }
   ]
 }
