@@ -155,6 +155,13 @@
       "when": 1797525556291,
       "tag": "0021_lock_votes_and_newsletter_inserts",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797575623885,
+      "tag": "0022_companion_room_read_new_rows",
+      "breakpoints": true
     }
   ]
 }
